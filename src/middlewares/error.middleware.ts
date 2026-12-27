@@ -17,7 +17,7 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   }
 
   // Never leak internal error details for server errors
-  res.status(status).json({
+  return res.status(status).json({
     error: status >= 500 ? 'Internal Server Error' : err.message,
   });
 };
